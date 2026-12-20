@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiSign - Verifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="container">
+
+        <a href="{{ url_for('index') }}" class="back">
+            ← Kembali ke Beranda
+        </a>
+
+        <h1>Verifier (Pemeriksa)</h1>
+
+        <p class="muted">
+            Unggah dokumen PDF, file tanda tangan,
+            dan public key untuk melakukan verifikasi.
+        </p>
+
+        {% if error %}
+            <div class="alert error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <section class="panel">
+
+            <h2>Verifikasi Dokumen</h2>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <label>Dokumen PDF</label>
+
+                <input
+                    type="file"
+                    name="pdf_file"
+                    accept=".pdf,application/pdf"
+                    required
+                >
+
+                <label>File Tanda Tangan (.sig)</label>
+
+                <input
+                    type="file"
+                    name="sig_file"
+                    accept=".sig,.json,application/json"
+                    required
+                >
+
+                <label>Public Key</label>
+
+                <input
+                    type="file"
+                    name="public_key"
+                    accept=".pem"
+                    required
+                >
+
+                <button type="submit">
+                    Verifikasi Dokumen
+                </button>
+
+            </form>
+
+        </section>
+
+        {% if result %}
+
+            <section class="result {{ 'valid' if result.valid else 'invalid' }}">
+
+                <h2>{{ result.status }}</h2>
+
+                <p>{{ result.reason }}</p>
+
+                <p>
+                    <strong>SHA-256 hasil perhitungan:</strong>
+                    <br>
+                    <code>{{ result.calculated_hash }}</code>
+                </p>
+
+                <p>
+                    <strong>SHA-256 di file .sig:</strong>
+                    <br>
+                    <code>{{ result.stored_hash }}</code>
+                </p>
+
+            </section>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiSign - Beranda</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="container">
+
+        <header class="hero">
+            <div class="logo">DS</div>
+            <h1>DigiSign</h1>
+            <p>Penandatanganan dan Verifikasi Dokumen PDF</p>
+            <p class="muted">Menggunakan SHA-256 dan RSA-PSS</p>
+        </header>
+
+        <div class="notice">
+            <strong>Informasi:</strong>
+            DigiSign merupakan prototipe edukasi untuk memeriksa
+            integritas dokumen PDF. Aplikasi ini bukan penyedia
+            tanda tangan elektronik tersertifikasi dan bukan PAdES.
+        </div>
+
+        <section class="cards">
+
+            <a href="{{ url_for('signer') }}" class="card">
+                <div class="symbol">✍</div>
+                <h2>Signer</h2>
+                <p>
+                    Membuat pasangan kunci RSA dan
+                    menandatangani dokumen PDF.
+                </p>
+                <span>Mulai Penandatanganan →</span>
+            </a>
+
+            <a href="{{ url_for('verifier') }}" class="card">
+                <div class="symbol">✓</div>
+                <h2>Verifier</h2>
+                <p>
+                    Memeriksa tanda tangan digital
+                    dan integritas dokumen PDF.
+                </p>
+                <span>Mulai Verifikasi →</span>
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

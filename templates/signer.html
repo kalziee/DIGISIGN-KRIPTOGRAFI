@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiSign - Signer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="container">
+
+        <a href="{{ url_for('index') }}" class="back">
+            ← Kembali ke Beranda
+        </a>
+
+        <h1>Signer (Penandatangan)</h1>
+
+        <p class="muted">
+            Buat pasangan kunci terlebih dahulu,
+            kemudian gunakan private key untuk menandatangani PDF.
+        </p>
+
+        {% if error %}
+            <div class="alert error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <section class="panel">
+
+            <h2>1. Generate Pasangan Kunci RSA</h2>
+
+            <p>
+                Masukkan passphrase minimal 8 karakter.
+                Private key akan dienkripsi.
+            </p>
+
+            <form method="POST">
+
+                <input type="hidden" name="action" value="generate">
+
+                <label>Passphrase</label>
+
+                <input
+                    type="password"
+                    name="passphrase"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit">
+                    Generate dan Unduh Kunci
+                </button>
+
+            </form>
+
+            <p class="hint">
+                File hasil unduhan berisi private_key.pem,
+                public_key.pem, dan fingerprint.
+            </p>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>2. Tanda Tangani Dokumen PDF</h2>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <input type="hidden" name="action" value="sign">
+
+                <label>Pilih Dokumen PDF</label>
+
+                <input
+                    type="file"
+                    name="pdf_file"
+                    accept=".pdf,application/pdf"
+                    required
+                >
+
+                <label>Pilih Private Key</label>
+
+                <input
+                    type="file"
+                    name="private_key"
+                    accept=".pem"
+                    required
+                >
+
+                <label>Passphrase Private Key</label>
+
+                <input
+                    type="password"
+                    name="sign_passphrase"
+                    required
+                >
+
+                <button type="submit">
+                    Tanda Tangani PDF
+                </button>
+
+            </form>
+
+            <p class="hint">
+                Hasil tanda tangan akan diunduh dalam format .sig.
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
